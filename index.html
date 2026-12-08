@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#101211">
+  <meta name="description" content="An offline-first training and nutrition log for 23-Pillar Athlete.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+  <title>23-Pillar Athlete</title>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="wordmark" href="#" aria-label="23-Pillar Athlete home"><span class="mark">23</span><span>23-PILLAR<br><b>ATHLETE</b></span></a>
+      <div class="header-tools"><span id="offline-state" class="status"><i></i> OFFLINE READY</span><button class="icon-button" id="settings-open" aria-label="Open settings" title="Settings">⚙</button></div>
+    </header>
+
+    <main>
+      <section class="intro">
+        <div><p class="eyebrow" id="today-date">TRAINING LOG</p><h1 id="greeting">Build capacity.<br><em>Keep showing up.</em></h1></div>
+        <div class="week-select"><label for="week-select">TRAINING BLOCK</label><select id="week-select"><option value="1">WEEK 01</option><option value="2">WEEK 02</option><option value="3">WEEK 03</option><option value="4">WEEK 04 · DELOAD</option></select></div>
+      </section>
+      <div id="deload-banner" class="notice" hidden><strong>WEEK 04 / DELOAD</strong><span>Reduce working sets by about half and use 10–15% lighter loads. Prioritize clean, comfortable movement.</span></div>
+
+      <nav class="day-nav" id="day-nav" aria-label="Training day">
+        <button data-day="0">MON</button><button data-day="1">TUE</button><button data-day="2">WED</button><button data-day="3">THU</button><button data-day="4">FRI</button><button data-day="5">SAT</button><button data-day="6">SUN</button>
+      </nav>
+
+      <section id="workout-view" class="view active" aria-label="Workout">
+        <div class="day-heading"><div><p class="eyebrow" id="day-kicker">MONDAY / GYM</p><h2 id="day-title">Lower Body Strength &amp; Vertical Jump</h2><p id="day-meta" class="muted">Gym — ~5:00 PM</p></div><span class="day-count" id="day-count">01 / 07</span></div>
+        <div id="workout-content"></div>
+      </section>
+
+      <section id="nutrition-view" class="view" aria-label="Nutrition and schedule">
+        <div class="section-heading"><p class="eyebrow">DAILY SYSTEM</p><h2>Nutrition &amp; Schedule</h2><p class="muted">A practical meal and hydration checklist. Appetite, growth, training load and school days can vary.</p></div>
+        <div class="nutrition-target"><span>PROTEIN REFERENCE</span><strong>~110–125g</strong><small>Provided plan estimate; not a strict pass/fail target.</small></div>
+        <div id="nutrition-list" class="nutrition-list"></div>
+        <div class="bodyweight-panel"><div><p class="eyebrow">OPTIONAL CHECK-IN</p><h3>Bodyweight log</h3><p class="muted">Optional record every two weeks if useful. Numbers fluctuate naturally; they are not a score or a reason to restrict food.</p></div><form id="weight-form"><label for="weight-input">Morning reading (kg)</label><div class="inline-form"><input id="weight-input" type="number" min="20" max="250" step="0.1" inputmode="decimal" placeholder="e.g. 61.2"><button class="small-button" type="submit">SAVE</button></div></form><div id="weight-history" class="weight-history"></div></div>
+      </section>
+
+      <section id="form-view" class="view" aria-label="Form and rules">
+        <div class="section-heading"><p class="eyebrow">REFERENCE / SAFETY</p><h2>Form &amp; Rules</h2><p class="muted">Use controlled technique, appropriate loads and qualified supervision for challenging lifts.</p></div>
+        <div id="rules-content"></div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Main sections">
+      <button class="bottom-tab active" data-view="workout-view"><span>01</span>WORKOUT</button>
+      <button class="bottom-tab" data-view="nutrition-view"><span>02</span>NUTRITION</button>
+      <button class="bottom-tab" data-view="form-view"><span>03</span>FORM &amp; RULES</button>
+    </nav>
+
+    <div class="rest-dock" id="rest-dock" aria-live="polite">
+      <div class="rest-info"><span class="eyebrow">REST TIMER</span><strong id="timer-display">00:00</strong><small id="timer-label">Tap an exercise rest time to begin</small></div>
+      <div class="timer-actions"><button id="timer-toggle" class="timer-button" disabled>START</button><button id="timer-reset" class="timer-reset" aria-label="Reset timer">↺</button></div>
+      <div class="timer-track"><span id="timer-progress"></span></div>
+    </div>
+  </div>
+
+  <dialog id="settings-dialog" class="settings-dialog">
+    <div class="dialog-head"><div><p class="eyebrow">LOCAL DATA</p><h2>Settings</h2></div><button class="icon-button" id="settings-close" aria-label="Close settings">×</button></div>
+    <p class="muted">Your logs stay on this device in localStorage. Export a backup before clearing browser data or changing devices.</p>
+    <div class="settings-actions"><button id="export-data" class="action-button">EXPORT JSON BACKUP</button><label class="action-button file-label" for="import-file">IMPORT JSON BACKUP<input id="import-file" type="file" accept="application/json,.json"></label></div>
+    <p id="settings-message" class="settings-message" role="status"></p>
+    <div class="privacy-note"><strong>DEVICE STORAGE</strong><span>Do not use a shared device for private logs. Imported files replace the current app data after validation.</span></div>
+  </dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js" defer></script>
+</body>
+</html>
